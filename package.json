@@ -38,13 +38,13 @@
   },
   "scripts": {
     "assets": "node scripts/prepare-assets.mjs",
-    "build": "npm run assets && vite build && tsc -p tsconfig.lib.json && node scripts/finish-library.mjs",
+    "build": "bun run assets && vite build && tsc -p tsconfig.lib.json && node scripts/finish-library.mjs",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "test:package": "npm run build && node scripts/test-package.mjs",
-    "verify": "npm test && npm run typecheck && npm run test:package",
-    "prepare": "npm run build",
-    "prepack": "npm run build"
+    "test:package": "bun run build && node scripts/test-package.mjs",
+    "verify": "bun run test && bun run typecheck && bun run test:package",
+    "prepare": "bun run build",
+    "prepack": "bun run build"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

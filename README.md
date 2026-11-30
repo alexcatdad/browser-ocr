@@ -33,6 +33,6 @@ Exports also include `LocalPdfReader`, `decodeImage`, `prepareTextCanvas`, `clea
 
 The package makes no document-data network calls and does not persist input/output. Public software assets load during preparation. Host scripts, telemetry, callbacks and persistence remain the consuming application's responsibility. Cleanup is not forensic memory erasure.
 
-Develop this repository independently with `npm ci`, `npm test` and `npm run build`; run `npm run verify` for unit, types and packed browser-consumer verification. See [RUNBOOK.md](RUNBOOK.md) for setup, asset maintenance and distribution. `prepare` builds Git installations, so an application can pin `git+https://github.com/alexcatdad/browser-ocr.git#<full-commit-sha>`.
+Develop this repository independently with `bun install --frozen-lockfile`, `bun run test` and `bun run build`; run `bun run verify` for unit, types and packed browser-consumer verification. See [RUNBOOK.md](RUNBOOK.md) for setup, asset maintenance and distribution. `prepare` builds Git installations, so an application can pin `git+https://github.com/alexcatdad/browser-ocr.git#<full-commit-sha>`; that build runs `bun run build`, so Bun must be on `PATH` during installation.
 
 The package is independent of React and identity-card parsing. Its license is `UNLICENSED`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the licenses of bundled components and models.
